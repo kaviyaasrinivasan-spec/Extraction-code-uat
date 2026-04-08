@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WBAI Doc Extractor — Local Test UI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0f0f1a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 30px 20px;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .header p { color: #94a3b8; font-size: 0.95rem; }
+
+    /* Card */
+    .card {
+      background: #1e1e2e;
+      border: 1px solid #2d2d42;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #a5b4fc;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Form Elements */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.8rem; font-weight: 500; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    select, input[type="text"] {
+      background: #0f0f1a;
+      border: 1px solid #3d3d57;
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    select:focus, input[type="text"]:focus { border-color: #6366f1; }
+
+    /* File Drop Zone */
+    .drop-zone {
+      border: 2px dashed #3d3d57;
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 4px;
+    }
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: #6366f1;
+      background: rgba(99,102,241,0.05);
+    }
+    .drop-zone .icon { font-size: 2.5rem; margin-bottom: 8px; }
+    .drop-zone .label { color: #94a3b8; font-size: 0.9rem; }
+    .drop-zone .label span { color: #6366f1; font-weight: 600; }
+    .drop-zone .file-name {
+      margin-top: 10px;
+      padding: 6px 14px;
+      background: rgba(99,102,241,0.15);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #a5b4fc;
+      display: inline-block;
+    }
+    #pdf-input { display: none; }
+
+    /* Button */
+    .btn-extract {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      margin-top: 8px;
+    }
+    .btn-extract:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-extract:active { transform: translateY(0); }
+    .btn-extract:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* Status badges */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .status-bar.loading { background: rgba(99,102,241,0.12); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
+    .status-bar.success { background: rgba(34,197,94,0.1); color: #86efac; border: 1px solid rgba(34,197,94,0.3); }
+    .status-bar.error   { background: rgba(239,68,68,0.1); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(165,180,252,0.3);
+      border-top-color: #a5b4fc;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Results */
+    .result-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+      background: #0f0f1a;
+      border-radius: 8px;
+      padding: 4px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 8px;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      color: #64748b;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: #1e1e2e;
+      color: #a5b4fc;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    /* Field table */
+    .fields-table { width: 100%; border-collapse: collapse; }
+    .fields-table tr { border-bottom: 1px solid #2d2d42; }
+    .fields-table tr:last-child { border-bottom: none; }
+    .fields-table td { padding: 9px 12px; font-size: 0.88rem; }
+    .fields-table td:first-child { color: #94a3b8; width: 40%; font-weight: 500; }
+    .fields-table td:last-child { color: #e2e8f0; word-break: break-all; }
+    .val-null { color: #475569 !important; font-style: italic; }
+    .val-ok   { color: #86efac !important; }
+
+    /* JSON view */
+    pre.json-view {
+      background: #0f0f1a;
+      border: 1px solid #2d2d42;
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: #94a3b8;
+      max-height: 420px;
+    }
+
+    /* Summary chips */
+    .summary-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .chip.green  { background: rgba(34,197,94,0.12);  color: #86efac; }
+    .chip.red    { background: rgba(239,68,68,0.12);  color: #fca5a5; }
+    .chip.blue   { background: rgba(99,102,241,0.12); color: #a5b4fc; }
+
+    /* Server URL */
+    .server-row { display: flex; gap: 8px; align-items: center; }
+    .server-row input { flex: 1; }
+    .server-row .ping-btn {
+      padding: 10px 16px;
+      background: #2d2d42;
+      border: 1px solid #3d3d57;
+      border-radius: 8px;
+      color: #94a3b8;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .server-row .ping-btn:hover { background: #3d3d57; color: #e2e8f0; }
+    .ping-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #475569;
+      display: inline-block;
+      margin-right: 6px;
+      transition: background 0.3s;
+    }
+    .ping-dot.online  { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .ping-dot.offline { background: #ef4444; }
+    #ping-label { font-size: 0.82rem; color: #64748b; }
+
+    .hidden { display: none; }
+    #result-section { display: none; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>🔍 WBAI Doc Extractor</h1>
+    <p>Local Test UI — PDF upload panni extraction result paakalam</p>
+  </div>
+
+  <!-- Server Config Card -->
+  <div class="card">
+    <div class="card-title">⚙️ Server Configuration</div>
+    <div class="form-group" style="margin-bottom:12px;">
+      <label>FastAPI Server URL</label>
+      <div class="server-row">
+        <input type="text" id="server-url" value="http://127.0.0.1:8000" />
+        <button class="ping-btn" onclick="pingServer()">
+          <span class="ping-dot" id="ping-dot"></span>
+          <span id="ping-label">Check Server</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Card -->
+  <div class="card">
+    <div class="card-title">📄 Upload & Configure</div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Client ID</label>
+        <select id="client-id">
+          <option value="1">Client 1</option>
+          <option value="2">Client 2</option>
+          <option value="3">Client 3</option>
+          <option value="4" selected>Client 4 (KARUR — New!)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Format ID</label>
+        <select id="format-id">
+          <option value="1">Format 1</option>
+          <option value="2">Format 2</option>
+          <option value="3">Format 3</option>
+          <option value="4" selected>Format 4 (New!)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Invoice PDF</label>
+      <div class="drop-zone" id="drop-zone" onclick="document.getElementById('pdf-input').click()">
+        <div class="icon">📂</div>
+        <div class="label">Click to select or <span>drag & drop</span> a PDF</div>
+        <div class="file-name hidden" id="file-name-display"></div>
+      </div>
+      <input type="file" id="pdf-input" accept=".pdf,.jpg,.jpeg,.png" />
+    </div>
+
+    <button class="btn-extract" id="extract-btn" onclick="extractInvoice()" disabled>
+      🚀 Extract Invoice Data
+    </button>
+  </div>
+
+  <!-- Result Section -->
+  <div id="result-section">
+    <div id="status-bar"></div>
+
+    <div class="card">
+      <div class="card-title">📊 Extraction Results</div>
+
+      <div class="summary-chips" id="summary-chips"></div>
+
+      <div class="result-tabs">
+        <button class="tab-btn active" onclick="switchTab('final')" id="tab-final">✅ Final Data</button>
+        <button class="tab-btn" onclick="switchTab('raw')" id="tab-raw">🔧 Raw Data</button>
+        <button class="tab-btn" onclick="switchTab('json')" id="tab-json">{ } Full JSON</button>
+      </div>
+
+      <div id="view-final">
+        <table class="fields-table" id="final-table"></table>
+      </div>
+      <div id="view-raw" class="hidden">
+        <table class="fields-table" id="raw-table"></table>
+      </div>
+      <div id="view-json" class="hidden">
+        <pre class="json-view" id="json-view"></pre>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ─── File drop / select ────────────────────────────────────
+  const dropZone   = document.getElementById('drop-zone');
+  const pdfInput   = document.getElementById('pdf-input');
+  const extractBtn = document.getElementById('extract-btn');
+  const fileDisplay = document.getElementById('file-name-display');
+  let selectedFile = null;
+
+  pdfInput.addEventListener('change', () => {
+    if (pdfInput.files[0]) setFile(pdfInput.files[0]);
+  });
+
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
+  });
+
+  function setFile(file) {
+    selectedFile = file;
+    fileDisplay.textContent = `📎 ${file.name}  (${(file.size/1024).toFixed(1)} KB)`;
+    fileDisplay.classList.remove('hidden');
+    extractBtn.disabled = false;
+  }
+
+  // ─── Ping server ───────────────────────────────────────────
+  async function pingServer() {
+    const url    = document.getElementById('server-url').value.trim();
+    const dot    = document.getElementById('ping-dot');
+    const label  = document.getElementById('ping-label');
+    label.textContent = 'Checking...';
+    dot.className = 'ping-dot';
+    try {
+      const r = await fetch(url + '/docs', { signal: AbortSignal.timeout(3000) });
+      if (r.ok || r.status === 200) {
+        dot.className = 'ping-dot online';
+        label.textContent = 'Server Online ✓';
+      } else { throw new Error(); }
+    } catch {
+      dot.className = 'ping-dot offline';
+      label.textContent = 'Server Offline ✗ — uvicorn run pannunga!';
+    }
+  }
+
+  // ─── Extract ────────────────────────────────────────────────
+  async function extractInvoice() {
+    if (!selectedFile) return;
+
+    const serverUrl = document.getElementById('server-url').value.trim();
+    const clientId  = document.getElementById('client-id').value;
+    const formatId  = document.getElementById('format-id').value;
+
+    const url = `${serverUrl}/extract?client_id=${clientId}&format_id=${formatId}`;
+
+    setStatus('loading', '⏳ Extracting... please wait (15–30 seconds)');
+    document.getElementById('result-section').style.display = 'block';
+    extractBtn.disabled = true;
+
+    const formData = new FormData();
+    formData.append('file', selectedFile);
+
+    try {
+      const resp = await fetch(url, { method: 'POST', body: formData });
+      const data = await resp.json();
+
+      if (data.error) {
+        setStatus('error', '❌ Error: ' + data.error);
+        extractBtn.disabled = false;
+        return;
+      }
+
+      setStatus('success', `✅ Extraction complete! Client ${clientId} → Format ${formatId}`);
+      renderResults(data);
+    } catch (err) {
+      setStatus('error', '❌ Network Error: ' + err.message + ' — Server chalungiradha check pannunga!');
+    }
+
+    extractBtn.disabled = false;
+  }
+
+  // ─── Status bar ─────────────────────────────────────────────
+  function setStatus(type, msg) {
+    const bar = document.getElementById('status-bar');
+    const spinner = type === 'loading' ? '<div class="spinner"></div>' : '';
+    bar.innerHTML = `<div class="status-bar ${type}">${spinner}<span>${msg}</span></div>`;
+  }
+
+  // ─── Render Results ─────────────────────────────────────────
+  function renderResults(data) {
+    // Full JSON
+    document.getElementById('json-view').textContent = JSON.stringify(data, null, 2);
+
+    // Summary chips
+    const chips    = document.getElementById('summary-chips');
+    const rawData  = data.raw_data  || {};
+    const finalData= data.final_data|| {};
+    const allVals  = Object.values(rawData);
+    const filled   = allVals.filter(v => v !== null && v !== '' && v !== undefined).length;
+    const total    = allVals.length;
+    chips.innerHTML = `
+      <span class="chip blue">Client ${data.client_id} · Format ${data.format_id}</span>
+      <span class="chip green">✅ ${filled} fields extracted</span>
+      ${(total - filled) > 0 ? `<span class="chip red">⚠ ${total - filled} fields missing</span>` : ''}
+    `;
+
+    // Final data table
+    renderTable('final-table', finalData);
+
+    // Raw data table
+    renderTable('raw-table', rawData);
+  }
+
+  function renderTable(tableId, obj) {
+    const table = document.getElementById(tableId);
+    if (!obj || Object.keys(obj).length === 0) {
+      table.innerHTML = '<tr><td colspan="2" style="color:#475569;padding:16px;text-align:center;">No data</td></tr>';
+      return;
+    }
+    table.innerHTML = Object.entries(obj).map(([k, v]) => {
+      const isEmpty = v === null || v === '' || v === undefined;
+      const valClass = isEmpty ? 'val-null' : 'val-ok';
+      const display  = isEmpty ? '— not found' : String(v);
+      return `<tr>
+        <td>${k}</td>
+        <td class="${valClass}">${display}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  // ─── Tab switching ──────────────────────────────────────────
+  function switchTab(tab) {
+    ['final','raw','json'].forEach(t => {
+      document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+      document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+    });
+  }
+
+  // Auto-ping on load
+  window.addEventListener('load', pingServer);
+</script>
+</body>
+</html>

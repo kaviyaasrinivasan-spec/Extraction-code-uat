@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "silken-obelisk-468109-i6",
+  "private_key_id": "6cd0801ab95280a7efdb43d13bfe09ce7906dbe8",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCadeLOFzVC/3N/\nAEPRcDdzyBVRBEYpMVWGK4M6MYbsZooNuBCprj6QokR1O/n/mIGMyLqIvhr9k3ME\nG/6UhSj9efp8FZ10vaToGLucF3nW8Ze0UP6QvLQMtDQYKy+v5Dg2ZFCFJJybm024\ni3zj6o30EnJvZ4XzIKf81jIeM97hTV8V5hp15JmqoKSaTPz5FN9Xv7jenane6viH\nbqyIDGbqhmgmTVNS7ymC/H//2bFfJ8Sg8mN8AKS2kukUHd60naGNgK7H7sovHZYF\ndkpMZls0pv83NfBLM6hmz0YegjHZIJ0FadlRBaLaFBGv5ZAqDTwrKO3+6GRx5do8\n+MMX24q3AgMBAAECggEAB0A2c+9B+FGulc0o4dmPONexLHrzYjanKaO8RsyRZWKQ\n44D7A0QjOr3rUceNflKl7jp0CzxFXxb/ZLd9tXIk0PVbbVzEZfkLFzwl/ndZqF3x\n/ax5rsi0+Q2yjlnkpLCldOQzpXRpB6L8PIgLxlU58bW1+oXVE2s6h5N0iddshI3/\nEg/RMCf6NBQnuLTU7iXb9aM1B25VK5SaGfK7mLVKCaqk9Pt+3Gk9GhgKSTjqvc2O\nFb3HG22qHhqoSGGru29WxnmUtkpQ1eDi7rg9LpODerKLrNgLj8o88RG4oIozctPI\nNuTcWjunamsAfsrct/PFFUEfcEMiYTV4YzoSlWLg7QKBgQDQ0QJYmSJAqQMEwuOI\n+0bk20tyZYruo5GDHXxhF2BjDOCXhaTxL3/T9YfmvYrj5Pxnwi0MMJeLKQupEz3y\nFcLRviN5Y+4NNIkDuhlL50C2CwrHC1Dg4n4RapW/H+/71RpKV3zjm7N/rvZsqLUc\nvTrLMTaac80HguHCfQYDC0G9MwKBgQC9XKfoTulYC3JJsAHCoMAIF2vwtklkkwga\ntY7PyvdCZyO0HfpmuQpwcZwCX/SwCy6osVlNtUZFoe8Q0b1B3KIglQt6t2uHlSCM\ngJq0BPrer4l3QUMDhgQ0j+lWNfZwrWyLdOC/sj3SR+nvmkcAEV+l8Dw+YCnpyDXY\nXi2YsZIUbQKBgEA+fa1Kd8pS9VXKq/xh6p7QhTbN3N+svUEMmk64xXPT62lSubtm\ndLp+iPBJkmio86rsh7V/YbBz0V2USPOpFEY5bGqVfxDa/+iAofXDURpw7UDtz1VQ\n+Z5cH3Qs3EWre6oxnn/cUG5RIwmtIgOUiHkpS/Za+FJ+RvzyQB5BoVkXAoGBAInY\nGBZg0zYXZwPDDxT55bA+NIIOgBCpg33F6obSzflVkUT9iZkbXEEMQq/r3/gCu91q\n9II/0j7AKYIJ3AZEsPSc6rVTLgCNixscRwGCmoheKehY5op7FTaaCBaMw6+0Xs6J\nr018V8pqNR4JJWQkQYdPANu7LueSqbeunuyHXrplAoGAdrdZRM7olUHZxlW9cTj8\nyp3emd921VadDNK/6IqZ4lqhRLtTet5/H24htDwuYTiA9cIqFUs90cZPVQiEgWp4\nicCNotyduCsM36sdEdHIR/WcljWiAvvuTkL7atgzD6cRel+obLfAci4ekRT2zu3b\nKju1G9cs4rqcj4VrfGJTr+8=\n-----END PRIVATE KEY-----\n",
+  "client_email": "doc-ai-user@silken-obelisk-468109-i6.iam.gserviceaccount.com",
+  "client_id": "114318059373424114090",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/doc-ai-user%40silken-obelisk-468109-i6.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

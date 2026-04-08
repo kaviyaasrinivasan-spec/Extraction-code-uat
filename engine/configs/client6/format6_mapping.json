@@ -1,0 +1,23 @@
+{
+    "Branch": "Branch",
+    "Source": "Source",
+    "Date": "Date",
+    "Invoice Date": "Invoice Date",
+    "Invoice No": "Invoice No",
+    "Destination": "Destination",
+    "Vehicle": "Vehicle",
+    "EWayBillNo": "EWayBillNo",
+    "E-Way Bill NO": "E-Way Bill NO",
+    "E-WayBill ValidUpto": "E-WayBill ValidUpto",
+    "E-Way Bill Date": "E-Way Bill Date",
+    "GSTType": "GSTType",
+    "ContentName": "ContentName",
+    "Consignor": "Consignor",
+    "Consignee": "Consignee",
+    "Delivery Address": "Delivery Address",
+    "ActualWeight": "ActualWeight",
+    "ConsignmentNo": "ConsignmentNo",
+    "GST Type": "GST Type",
+    "goods_type": "goods_type",
+    "DeliveryaddressState": "DeliveryaddressState"
+}
